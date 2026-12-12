@@ -375,7 +375,7 @@ function clubBadge(name,crest){
 }
 const confirmedScore=g=>g.home_score!==null&&g.home_score!==undefined&&g.home_score!==''&&g.away_score!==null&&g.away_score!==undefined&&g.away_score!==''&&Number.isInteger(Number(g.home_score))&&Number.isInteger(Number(g.away_score))&&Number(g.home_score)>=0&&Number(g.away_score)>=0&&!['NS','PST','CANC','TBD'].includes(g.status);
 const scoreText=g=>confirmedScore(g)?Number(g.home_score)+' × '+Number(g.away_score):'×';
-const matchStatus=g=>g.status==='NS'&&(g.time_confirmed?new Date(g.starts_at).getTime()<Date.now():fixturesDay(g.starts_at)<fixturesDay(Date.now()))?'Placar não disponível':fixtureStatus(g.status);
+const matchStatus=g=>g.status==='NS'?(g.time_confirmed?(new Date(g.starts_at).getTime()<=Date.now()?'Aguardando atualização do resultado':'Agendado'):(fixturesDay(g.starts_at)<fixturesDay(Date.now())?'Aguardando resultado confirmado':'Horário a confirmar')):fixtureStatus(g.status);
 /* Brasileirão: tabela parcial confiável + rodadas reais do arquivo OpenFootball */
 let brazilFixtures=[],brCurrentRound=38;
 function renderBrasileirao(){
@@ -432,7 +432,7 @@ function showFixtures(){
  root.replaceChildren();
  const existingInfo=$('brasilHelp');if(existingInfo)existingInfo.remove();if(fixturesPeriod==='brasil'){const note=el('p','O Brasileirão 2026 está no painel acima, com navegação pelas 38 rodadas. Os placares confirmados aparecem na tabela e são usados no cálculo da classificação.','games-update');note.id='brasilHelp';root.before(note)}
  const today=fixturesDay(Date.now()),tomorrow=fixturesDay(Date.now()+86400000);
- const base=fixtures.filter(g=>{const d=fixturesDay(g.starts_at);return fixturesPeriod==='brasil'?g.competition?.name==='Brasileirão Série A':fixturesPeriod==='today'?d===today:fixturesPeriod==='tomorrow'?d===tomorrow:fixturesPeriod==='last'?d<today&&['FT','AET','PEN'].includes(g.status):d>=today;}).sort((a,b)=>(fixturesPeriod==='last'||fixturesPeriod==='brasil')?new Date(b.starts_at)-new Date(a.starts_at):new Date(a.starts_at)-new Date(b.starts_at));
+ const base=fixtures.filter(g=>{const d=fixturesDay(g.starts_at);return fixturesPeriod==='brasil'?g.competition?.name==='Brasileirão Série A':fixturesPeriod==='today'?d===today:fixturesPeriod==='tomorrow'?d===tomorrow:fixturesPeriod==='last'?d<=today&&['FT','AET','PEN'].includes(g.status):d>=today;}).sort((a,b)=>(fixturesPeriod==='last'||fixturesPeriod==='brasil')?new Date(b.starts_at)-new Date(a.starts_at):new Date(a.starts_at)-new Date(b.starts_at));
  const names=[...new Set(base.map(g=>g.competition?.name).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'pt-BR'));
  const prior=selector.value;selector.replaceChildren();const all=el('option','Todas as competições');all.value='all';selector.append(all);
  for(const name of names){let op=el('option',name);op.value=name;selector.append(op)}
