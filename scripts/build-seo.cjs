@@ -22,8 +22,8 @@ function build(rows,home){
  if(slugs.length!==rows.length)throw Error('Matéria inválida ou duplicada; preservar publicação anterior.');
  const marker='<section class="games-section"';
  if(!home.includes(marker))throw Error('Estrutura da home mudou; revisar integração.');
- const nav='<section style="padding:24px 0;background:#101413"><div class="wrap"><h2 style="font-size:22px">Leia as últimas notícias</h2><ul style="padding-left:20px">'+rows.slice(0,12).map(n=>'<li style="margin:8px 0"><a style="text-decoration:underline" href="/noticias/'+esc(n.slug)+'/">'+esc(n.title)+'</a></li>').join('')+'</ul><p><a style="color:#c6ff3d" href="/noticias/">Ver todas as notícias ↗</a></p></div></section>';
- out['index.html']=home.replace(marker,nav+marker);
+ if(!home.includes('href="/noticias/"'))throw Error('Link público para o arquivo de notícias ausente.');
+ out['index.html']=home;
  return out;
 }
 async function main(){
