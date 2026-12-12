@@ -8,7 +8,7 @@ const newBase='https://ogirodabola.pages.dev';
 const oldBase='https://girodabola.github.io';
 const release=process.env.GIRO_CLOUDFLARE_RELEASE!=='preview';
 // Publish only known public files. Never expose backend source or workflow files.
-const allowed=new Set(['index.html','noticias','privacidade','sobre','contato','termos','guia','images','robots.txt','sitemap.xml','ads.txt','googled71e59f5ed9f29e5.html']);
+const allowed=new Set(['index.html','torcedor.html','noticias','privacidade','sobre','contato','termos','guia','images','robots.txt','sitemap.xml','ads.txt','googled71e59f5ed9f29e5.html']);
 for(const entry of fs.readdirSync(root))if(!allowed.has(entry))fs.rmSync(path.join(root,entry),{recursive:true,force:true});
 // Preserve original canonical URLs during validation; don't create duplicate search results.
 fs.writeFileSync(path.join(root,'_headers'),'/*\n'+(release?'':'  X-Robots-Tag: noindex\n')+'  X-Content-Type-Options: nosniff\n');
