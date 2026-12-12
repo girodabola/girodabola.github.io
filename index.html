@@ -203,6 +203,9 @@ dialog{max-height:calc(100dvh - 24px)}dialog h2{overflow-wrap:anywhere}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
+
+/* Destaque do Portal do Torcedor: independente da agenda e das notícias. */
+.fan-feature{background:#080b09;padding:0 0 34px;color:#f2f5ef}.fan-feature-inner{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:clamp(18px,3vw,32px);border:1px solid #40532b;border-radius:22px;background:radial-gradient(ellipse at right top,#30451b,transparent 65%),#141d15}.fan-feature-copy{min-width:0;flex:1}.fan-feature-kicker{color:#c6ff3d;font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}.fan-feature h2{font-size:clamp(23px,3vw,34px);line-height:1.15;letter-spacing:-.035em;margin:7px 0}.fan-feature p{font-size:15px;color:#c0cbbf;margin:0;line-height:1.5}.fan-feature .pill{flex-shrink:0}.hero-cta .fan-hero-link{border-color:#c6ff3d;color:#c6ff3d}.fan-feature a:focus-visible,.fan-hero-link:focus-visible{outline:2px solid #c6ff3d;outline-offset:4px}@media(max-width:620px){.fan-feature-inner{flex-direction:column;align-items:flex-start;gap:16px}.fan-feature .pill{justify-content:center;width:100%;white-space:normal}.fan-feature{padding-bottom:22px}}
 </style></head><body>
 <div class="intro" id="intro" aria-hidden="true"><div class="logo">G</div></div>
 <div class="progress" id="progress"></div>
@@ -212,13 +215,14 @@ dialog{max-height:calc(100dvh - 24px)}dialog h2{overflow-wrap:anywhere}
 <div><span class="eyebrow"><i></i><span id="clock">ATUALIZAÇÃO</span></span>
 <h1><span class="split" data-split>O futebol que</span><br><span class="split" data-split>acompanha o seu</span><br><em class="split" data-split>movimento.</em></h1>
 <p class="lead rv d2">Notícias, bastidores, mercado da bola e as histórias que merecem destaque. Tudo do futebol mundial, em um só lugar.</p>
-<div class="hero-cta rv d3"><a class="pill" href="#noticias">Explorar notícias →</a><a class="pill ghost" href="#sobre">Conheça o Giro</a></div>
+<div class="hero-cta rv d3"><a class="pill" href="#noticias">Explorar notícias →</a><a class="pill ghost" href="#sobre">Conheça o Giro</a><a class="pill ghost fan-hero-link" href="/torcedor.html">Portal do Torcedor <span aria-hidden="true">↗</span></a></div>
 <div class="stats rv d3"><div><b data-count="n">0</b><small>Matérias</small></div><div><b data-count="c">0</b><small>Categorias</small></div><div><b>24/7</b><small>Cobertura</small></div></div></div>
 <div class="collage" id="collage"><span class="badge b1">🔥 EM ALTA</span><span class="badge b2">⚡ ÚLTIMA HORA</span>
 <button class="tile t1"><div class="ph">⚽</div></button><button class="tile t2"><div class="ph">🏆</div></button><button class="tile t3"><div class="ph">🥅</div></button></div>
 </div></section>
 <div class="ticker-clip"><div class="ticker" aria-label="Manchetes"><div class="track" id="track"><span>O futebol não para. A notícia também não.</span><span>O futebol não para. A notícia também não.</span><span>O futebol não para. A notícia também não.</span><span>O futebol não para. A notícia também não.</span></div></div></div>
 
+<section class="fan-feature" id="torcedorDestaque" aria-labelledby="fanFeatureTitle"><div class="wrap fan-feature-inner"><div class="fan-feature-copy"><span class="fan-feature-kicker">Novidade · versão beta</span><h2 id="fanFeatureTitle">Portal do Torcedor</h2><p>Escolha seu time do coração, acompanhe a agenda e experimente a liga de palpites gratuita.</p></div><a class="pill" href="/torcedor.html">Acessar Portal do Torcedor <span aria-hidden="true">→</span></a></div></section>
 <section class="light" id="noticias"><div class="wrap">
 <div class="sec-head rv"><div><span class="kick" id="updated">Carregando matérias</span><h2>Últimas <em>notícias.</em></h2></div><div class="tools"><input class="search" id="search" type="search" placeholder="Buscar notícias..." aria-label="Buscar notícias"></div></div>
 <div class="chips rv" id="filters"></div>
