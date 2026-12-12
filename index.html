@@ -360,8 +360,10 @@ $('totop').onclick=()=>scrollTo({top:0,behavior:'smooth'});
 
 
 const clubFallback=name=>{const node=el('span',String(name||'?').split(/\s+/).filter(Boolean).slice(0,2).map(x=>x[0]).join('').toUpperCase(),'club-icon-fallback');node.title='Escudo não disponível: '+(name||'Equipe');node.setAttribute('aria-label',node.title);node.setAttribute('role','img');return node;};
+const verifiedClubBadges={"Fortaleza":"4/45/Fortaleza_logo.svg","Ceará":"3/38/Cear%C3%A1_Sporting_Club_logo.svg","Juventude":"2/2d/Esporte_Clube_Juventude_logo.svg","Goiás":"a/ad/Goi%C3%A1s_EC_2021.svg","Vila Nova":"c/c3/Vila_Nova_Logo_Oficial.svg","Guarani":"a/a8/Guarani_FC_logo.svg","Cuiabá":"8/82/Cuiab%C3%A1_EC.svg","Novorizontino":"1/1b/Gr%C3%AAmio_Novorizontino.svg","Atlético-GO":"0/0a/Atl%C3%A9tico_Clube_Goianiense_logo.svg","Santa Cruz":"6/69/Santa_Cruz_Futebol_Clube_logo.svg","Remo U20":"0/02/Escudo_oficial_do_Clube_do_Remo.png"};
+const verifiedBadgeUrl=name=>Object.hasOwn(verifiedClubBadges,name)?'https://upload.wikimedia.org/wikipedia/commons/'+verifiedClubBadges[name]:null;
 function clubBadge(name,crest){
- const src=safe(crest);if(!src)return clubFallback(name);
+ const src=safe(crest)||safe(verifiedBadgeUrl(name));if(!src)return clubFallback(name);
  const urls=[src];
  try{
   const u=new URL(src);
@@ -459,7 +461,9 @@ function showFixtures(){
   const scoreNode=el('div',scoreText(g),'game-center');scoreNode.setAttribute('aria-label',scored?'Placar '+scoreText(g):'Sem placar confirmado');mid.append(scoreNode);
   mid.append(el('div',new Intl.DateTimeFormat('pt-BR',{timeZone:fixturesTZ,day:'2-digit',month:'2-digit',year:'numeric',...(g.time_confirmed?{hour:'2-digit',minute:'2-digit'}:{})}).format(new Date(g.starts_at))+(g.time_confirmed?'':' • Data-base / horário a confirmar'),'game-time'));
   duel.append(mid,team(g.away));
-  card.append(top,duel);root.append(card);
+  card.append(top,duel);
+  if(g.competition?.name==='Copa Intercontinental da FIFA'&&g.home?.name==='Palmeiras'&&g.away?.name==='Mamelodi Sundowns'&&fixturesDay(g.starts_at)==='2026-12-12'&&!['FT','AET','PEN','CANC'].includes(g.status)){const link=el('a','Acompanhar placar na fonte externa','games-update');link.href='https://www.gazetaesportiva.com/times/palmeiras/palmeiras-x-mamelodi-copa-intercontinental-12-12-2026/';link.target='_blank';link.rel='noopener noreferrer';card.append(link);}
+  root.append(card);
  }
  const count=el('p','Exibindo '+games.length+' de '+matching.length+' partidas.','games-update');count.style.gridColumn='1 / -1';root.append(count);
  if(matching.length>games.length){const more=el('button','Mostrar mais partidas','games-day');more.type='button';more.style.gridColumn='1 / -1';more.onclick=()=>{fixturesPageSize+=60;showFixtures()};root.append(more)}
@@ -479,6 +483,8 @@ document.querySelectorAll('.games-day').forEach(b=>b.addEventListener('click',()
  fixturesUserSelected=true;fixturesPageSize=60;fixturesPeriod=b.dataset.day;document.querySelectorAll('.games-day').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));showFixtures();
 }));
 $('gamesLeague').addEventListener('change',()=>{fixturesUserSelected=true;fixturesPageSize=60;showFixtures()});
+for(const tr of document.querySelectorAll('#brExtraStandings tbody tr')){const td=tr.cells[1];if(!td)continue;const name=td.textContent.trim();const wrap=el('div',undefined,'br-team-info');wrap.append(clubBadge(name,verifiedBadgeUrl(name)),el('span',name));td.replaceChildren(wrap);}
+const extraStandings=$('brExtraStandings');if(extraStandings){const credit=el('p','Escudos disponíveis: Wikimedia Commons (arquivos identificados como domínio público). Marcas pertencem aos clubes. Iniciais indicam escudo ainda não verificado.','games-update');extraStandings.append(credit);}
 loadFixtures();setInterval(loadFixtures,5*60*1000);
 
 load();
