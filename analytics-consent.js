@@ -1,0 +1,20 @@
+/* O Giro da Bola - consentimento de audiência */
+(()=>{'use strict';
+const ID='G-VEL7CLZLKX',KEY='giro-analytics-consent-v2';
+let decision=null,loaded=false,banner;
+try{const v=localStorage.getItem(KEY);if(v==='yes'||v==='no')decision=v}catch{}
+window['ga-disable-'+ID]=decision!=='yes';
+function start(){if(loaded||decision!=='yes')return;loaded=true;window['ga-disable-'+ID]=false;window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){window.dataLayer.push(arguments)};
+window.gtag('consent','default',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+window.gtag('js',new Date());window.gtag('config',ID,{allow_google_signals:false,allow_ad_personalization_signals:false});
+const s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+encodeURIComponent(ID);document.head.append(s)}
+function removeCookies(){for(const item of document.cookie.split(';')){const name=item.split('=')[0].trim();if(!/^_ga(?:_|$)/.test(name))continue;for(const d of ['',location.hostname,'.'+location.hostname])document.cookie=name+'=; Max-Age=0; path=/'+(d?'; domain='+d:'')}}
+function choose(value){decision=value;try{localStorage.setItem(KEY,value)}catch{}if(banner)banner.hidden=true;if(value==='yes')start();else{window['ga-disable-'+ID]=true;if(loaded&&window.gtag)window.gtag('consent','update',{analytics_storage:'denied'});removeCookies();if(loaded)location.reload()}}
+function init(){const style=document.createElement('style');style.textContent='#giro-audience[hidden]{display:none!important}#giro-audience{position:fixed;z-index:2147483000;bottom:12px;left:50%;transform:translateX(-50%);width:min(620px,94vw);box-sizing:border-box;background:#151a17;color:#f7f8f4;border:1px solid #505b4d;border-radius:16px;padding:16px;box-shadow:0 8px 40px #0009;font:15px/1.5 system-ui,sans-serif}#giro-audience p{margin:0 0 12px;color:inherit}#giro-audience a{color:#c6ff3d;text-decoration:underline}#giro-audience .ga-actions{display:flex;flex-wrap:wrap;gap:8px}#giro-audience button{flex:1;min-width:130px;border:1px solid #687166;border-radius:10px;padding:11px;font:700 14px system-ui;background:#252d26;color:#fff;cursor:pointer}#giro-audience button:first-child{background:#c6ff3d;color:#101708}#giro-audience button:focus-visible,.giro-ga-prefs:focus-visible{outline:2px solid #c6ff3d;outline-offset:3px}.giro-ga-prefs{background:transparent;color:inherit;text-decoration:underline;border:0;padding:4px;cursor:pointer;font:inherit}';document.head.append(style);
+banner=document.createElement('section');banner.id='giro-audience';banner.setAttribute('aria-label','Preferências de cookies');banner.hidden=decision!==null;
+banner.innerHTML='<p><strong>Preferências de privacidade</strong></p><p>Com sua autorização, usamos Google Analytics para medir a audiência do portal. Você pode recusar sem perder acesso ao conteúdo. <a href="/privacidade/#cookies">Saiba mais</a>.</p><div class="ga-actions"><button type="button" data-allow>Aceitar análise</button><button type="button" data-deny>Recusar análise</button></div>';
+document.body.append(banner);banner.querySelector('[data-allow]').onclick=()=>choose('yes');banner.querySelector('[data-deny]').onclick=()=>choose('no');
+let prefs=document.getElementById('preferences')||document.getElementById('clear');if(!prefs){prefs=document.createElement('button');prefs.type='button';prefs.className='giro-ga-prefs';prefs.textContent='Preferências de privacidade';(document.querySelector('footer')||document.body).append(' · ',prefs)}
+prefs.addEventListener('click',()=>{banner.hidden=false;banner.querySelector('[data-allow]').focus()});if(decision==='yes')start()}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
+})();
