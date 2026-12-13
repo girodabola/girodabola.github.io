@@ -206,7 +206,7 @@ dialog{max-height:calc(100dvh - 24px)}dialog h2{overflow-wrap:anywhere}
 
 /* Destaque do Batalha das Torcidas: independente da agenda e das notícias. */
 .fan-feature{background:#080b09;padding:0 0 34px;color:#f2f5ef}.fan-feature-inner{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:clamp(18px,3vw,32px);border:1px solid #40532b;border-radius:22px;background:radial-gradient(ellipse at right top,#30451b,transparent 65%),#141d15}.fan-feature-copy{min-width:0;flex:1}.fan-feature-kicker{color:#c6ff3d;font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}.fan-feature h2{font-size:clamp(23px,3vw,34px);line-height:1.15;letter-spacing:-.035em;margin:7px 0}.fan-feature p{font-size:15px;color:#c0cbbf;margin:0;line-height:1.5}.fan-feature .pill{flex-shrink:0}.hero-cta .fan-hero-link{border-color:#c6ff3d;color:#c6ff3d}.fan-feature a:focus-visible,.fan-hero-link:focus-visible{outline:2px solid #c6ff3d;outline-offset:4px}@media(max-width:620px){.fan-feature-inner{flex-direction:column;align-items:flex-start;gap:16px}.fan-feature .pill{justify-content:center;width:100%;white-space:normal}.fan-feature{padding-bottom:22px}}
-</style></head><body>
+</style><script defer src="/analytics-consent.js"></script></head><body>
 <div class="intro" id="intro" aria-hidden="true"><div class="logo">G</div></div>
 <div class="progress" id="progress"></div>
 <a class="skip-link" href="#noticias">Pular para as notícias</a><header class="nav" id="nav"><a class="brand" href="#inicio">O GIRO DA <b>BOLA</b></a><nav class="links" id="mainNav" aria-label="Navegação"><a href="#inicio" class="on">Início</a><a href="#noticias">Notícias</a><a href="#jogos">Jogos</a><a href="/torcedor.html">Batalha das Torcidas</a><a href="#noticias" data-category="Transferências">Transferências</a><a href="#sobre">Sobre</a><a href="#faq">Dúvidas</a><a class="mobile-social" href="https://www.instagram.com/girodabola.newss" target="_blank" rel="noopener">Instagram ↗</a></nav><button class="menu-toggle" id="menuToggle" type="button" aria-controls="mainNav" aria-expanded="false" aria-label="Abrir menu"><span aria-hidden="true">☰</span> Menu</button><a class="pill nav-social" href="https://www.instagram.com/girodabola.newss" target="_blank" rel="noopener">Seguir ↗</a></header>
@@ -287,7 +287,7 @@ dialog{max-height:calc(100dvh - 24px)}dialog h2{overflow-wrap:anywhere}
 <div><h5>Institucional</h5><a href="/privacidade/">Privacidade</a><a href="/termos/">Termos de uso</a><a href="/privacidade/#cookies">Cookies</a><a href="/contato/">Contato</a><a href="/sobre/">Sobre e política editorial</a><a href="/guia/">Guia de jogos e classificação</a><button id="preferences">Preferências</button></div>
 <div class="copy"><span>© <span id="year"></span> O Giro da Bola.</span><a href="https://www.instagram.com/girodabola.newss" target="_blank" rel="noopener" style="display:inline;padding:0">Instagram ↗</a></div></div></footer>
 <dialog id="dialog"><button class="close" aria-label="Fechar">✕</button><div class="dlg"><h2 id="dialogTitle"></h2><div id="articleBody"></div></div></dialog>
-<div class="cookie" id="cookie" hidden><p>Usamos armazenamento local para lembrar sua escolha. Anúncios e análise de audiência ainda não estão ativos. <a href="/privacidade/#cookies" style="text-decoration:underline">Saiba mais.</a></p><button class="pill" id="accept">Entendi</button><button class="pill ghost" id="reject">Fechar</button></div>
+
 <button class="totop" id="totop" aria-label="Voltar ao topo">↑</button>
 <script>
 'use strict';
@@ -340,7 +340,7 @@ const pages={terms:['Termos de uso','Portal independente de caráter informativo
 document.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>{let p=pages[b.dataset.page];openDialog(p[0]);$('articleBody').append(el('p',p[1]))});
 document.querySelector('.close').onclick=()=>$('dialog').close();$('dialog').addEventListener('click',e=>{if(e.target===$('dialog'))$('dialog').close()});
 $('search').oninput=render;$('more').onclick=()=>{visible+=8;render()};document.querySelectorAll('[data-category]').forEach(a=>a.addEventListener('click',()=>{filter=a.dataset.category;filters();render()}));
-$('year').textContent=new Date().getFullYear();let saved=false;try{saved=!!localStorage.getItem('giro-consent-v1')}catch{}$('cookie').hidden=saved;function dismiss(){try{localStorage.setItem('giro-consent-v1',JSON.stringify({necessary:true,version:1}))}catch{}$('cookie').hidden=true}$('accept').onclick=dismiss;$('reject').onclick=dismiss;$('preferences').onclick=()=>{$('cookie').hidden=false};
+$('year').textContent=new Date().getFullYear();
 // relógio
 const tick=()=>$('clock').textContent='HORÁRIO DE BRASÍLIA · '+new Intl.DateTimeFormat('pt-BR',{weekday:'short',hour:'2-digit',minute:'2-digit',timeZone:'America/Fortaleza'}).format(new Date());tick();setInterval(tick,30000);
 // revelar ao rolar
